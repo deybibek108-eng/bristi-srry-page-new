@@ -109,8 +109,12 @@ export default function SorryHero() {
               {!imgError ? (
                 <div className="relative h-40 w-56 sm:h-48 sm:w-68">
                   <Image
-                    src="/assets/aistudio/Screenshot_2026-12-10_at_00.58.00_8378ca06.png"
-                    alt="Sad crying rain cloud with blue teardrops"
+                    src={
+                      isForgiven
+                        ? '/assets/aistudio/smile.png'
+                        : '/assets/aistudio/Screenshot_2026-12-10_at_00.58.00_8378ca06.png'
+                    }
+                    alt={isForgiven ? 'Smiling happy cloud' : 'Sad crying rain cloud with blue teardrops'}
                     fill
                     priority
                     referrerPolicy="no-referrer"

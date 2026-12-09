@@ -95,7 +95,10 @@ export default function RainCanvas({ isForgiven }: RainCanvasProps) {
       }
     };
 
-    if (reducedMotion) {
+    // On phones, a static rain texture is enough and avoids a permanent
+    // requestAnimationFrame loop. It is redrawn when the forgiveness state
+    // changes through the effect dependency below.
+    if (reducedMotion || isSmallScreen) {
       drawStaticRain();
       return () => {
         window.removeEventListener('resize', resize);
@@ -172,7 +175,7 @@ export default function RainCanvas({ isForgiven }: RainCanvasProps) {
       window.cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', resize);
     };
-  }, []);
+  }, [isForgiven]);
 
   return (
     <canvas
