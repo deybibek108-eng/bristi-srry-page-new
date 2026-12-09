@@ -119,6 +119,7 @@ export default function SorryHero() {
                     alt={isForgiven ? 'Smiling happy cloud' : 'Sad crying rain cloud with blue teardrops'}
                     fill
                     priority
+                    unoptimized
                     referrerPolicy="no-referrer"
                     onError={() => setImgError(true)}
                     className="object-contain select-none"
