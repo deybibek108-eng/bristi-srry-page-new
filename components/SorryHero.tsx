@@ -33,6 +33,7 @@ export default function SorryHero() {
   };
 
   const handleToggleForgive = () => {
+    setImgError(false);
     setIsForgiven((prev) => !prev);
   };
 
@@ -109,6 +110,7 @@ export default function SorryHero() {
               {!imgError ? (
                 <div className="relative h-40 w-56 sm:h-48 sm:w-68">
                   <Image
+                    key={isForgiven ? 'smile' : 'sad'}
                     src={
                       isForgiven
                         ? '/assets/aistudio/smile.png'
